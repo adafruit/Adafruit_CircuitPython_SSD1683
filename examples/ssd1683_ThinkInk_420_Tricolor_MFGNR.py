@@ -5,16 +5,22 @@
 
 """Simple test script for 4.2" 400x300 tricolor display (ThinkInk_420_Tricolor_MFGNR)."""
 
+import sys
 import time
 
 import board
 import busio
 import displayio
+import supervisor
 from fourwire import FourWire
 
 import adafruit_ssd1683
 
-displayio.release_displays()
+# Release any display and its resources kept from an earlier run.
+if sys.implementation.version[0] < 11:
+    displayio.release_displays()
+elif supervisor.runtime.display:
+    supervisor.runtime.display.deinit()
 
 if "EPD_MOSI" in dir(board):  # Feather RP2040 ThinkInk
     spi = busio.SPI(board.EPD_SCK, MOSI=board.EPD_MOSI, MISO=None)
